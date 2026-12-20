@@ -1,21 +1,17 @@
 name: first
-
-on: [push]
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
 
 jobs:
-    job1:
-         name: First Job
-         runs-on: ubuntu-latest
-         steps:
-               - name: Step One
-                 uses: actions/checkout@v4
-               - name: Step Two
-                 run: env | sort
-    job2:
-         name: Second Job
-         runs-on: windows-latest
-         steps:
-               - name: Step One
-                 uses: actions/checkout@v4
-               - name: Step Two
-                 run: "Get-ChildItem Env: | Sort-Object Name"
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: AWS Sustainability Scanner GitHub Action
+                  # You may pin to the exact commit or the version.
+                  # uses: aws-actions/sustainability-scanner@f29275aa264da97e6e1f1cda9502554739e91ad9
+                  uses: aws-actions/sustainability-scanner@v1
